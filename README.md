@@ -1,5 +1,7 @@
 # Awesome Seedance API 🎬 — Prompts, Variants & One-Call Video Generation
 
+> **Seedance 3.0 is coming soon.** The [release preview](https://wavespeed.ai/seedance-3-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) describes the planned release. Use the [read-only catalog checker](https://github.com/WaveSpeedAI/seedance-3.0-api) to look for a public listing. The examples below use their stated versions.
+>
 > Start with **ByteDance Seedance 2.6** or browse earlier versions, example requests and the prompt library below.
 
 <p align="center">
