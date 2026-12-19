@@ -1,15 +1,14 @@
 # Awesome Seedance API 🎬 — Prompts, Variants & One-Call Video Generation
 
-> The most complete open guide to **ByteDance Seedance — the cinematic AI video model (Seedance 2.5 · 2.5 Flash · 2.0 · 1.5 Pro)** — a community prompt library and a single API to run every variant.
+> Start with **ByteDance Seedance 2.6** or browse earlier versions, example requests and the prompt library below.
 
 <p align="center">
-  <a href="https://wavespeed.ai/seedance-2-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><img src="https://img.shields.io/badge/▶_Run_Seedance_2.5-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Seedance 2.5"></a>
-  <a href="https://wavespeed.ai/seedance-2-5-flash?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><img src="https://img.shields.io/badge/Seedance_2.5_Flash-Try_Now-7C3AED?style=for-the-badge&labelColor=0B0B0F" alt="Seedance 2.5 Flash"></a>
+  <a href="https://wavespeed.ai/seedance-2-6-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><img src="https://img.shields.io/badge/▶_Run_Seedance_2.6-Get_API_Key-00E5FF?style=for-the-badge&labelColor=0B0B0F" alt="Run Seedance 2.6"></a>
 </p>
 
 <p align="center">
   <b>🌊 Powered by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api">WaveSpeedAI</a> — serverless Seedance API, pay-as-you-go, zero cold starts.</b><br>
-  <a href="https://wavespeed.ai/seedance-2-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><b>→ Get a Seedance 2.5 API key</b></a> &nbsp;·&nbsp; <a href="https://wavespeed.ai/seedance-2-5-flash?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><b>→ Try Seedance 2.5 Flash</b></a>
+  <a href="https://wavespeed.ai/accesskey"><b>Get an API key</b></a> · <a href="https://wavespeed.ai/models/bytedance/seedance-2.6-flash/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><b>Try Seedance 2.6 Flash</b></a>
 </p>
 
 <p align="center">
@@ -21,7 +20,7 @@
 > **Generate right now**
 > ```bash
 > npm i -g @wavespeed/cli && wavespeed login
-> wavespeed run bytedance/seedance-2.5/text-to-video -p "your prompt"
+> wavespeed run bytedance/seedance-2.6/text-to-video -p "your prompt"
 > ```
 > No GPU, no cold start — the same endpoint powers every prompt below.
 
@@ -39,16 +38,16 @@
 
 ## What is Seedance?
 
-**Seedance** is ByteDance's cinematic AI video model — text, images or references in, high-motion video out, with strong subject consistency, explicit camera control, and audio generated together with the picture on the 2.x line. WaveSpeedAI serves the full family: the flagship **Seedance 2.5** and **2.5 Flash** (text, image and reference to video, video edit, video extend, motion control and talking avatar, 4 to 30 second clips), plus Seedance 2.0 (fast / mini) and 1.5 Pro.
+**ByteDance Seedance 2.6** supports text-to-video, image-to-video, reference-to-video, video-edit, video-extend, motion-control, talking-avatar. Use `reference_images` with `@Image 1` in the prompt for subject guidance. Standard text-to-video supports 4K, while Flash tops out at 1080p. For video edits, `generate_audio=False` keeps the source audio.
 
 ---
 
 ## Run it via API
 
-One endpoint, submit + poll. Swap the model path for any variant below.
+Submit once. Replace `<prediction_id>` with the returned `data.id` and repeat only the GET request every few seconds. Read `data.outputs` on `completed` or `data.error` on `failed`. For other variants, check the required media inputs on the model page.
 
 ```bash
-curl -s -X POST "https://api.wavespeed.ai/api/v3/bytedance/seedance-2.5/text-to-video" \
+curl -s -X POST "https://api.wavespeed.ai/api/v3/bytedance/seedance-2.6/text-to-video" \
   -H "Authorization: Bearer $WAVESPEED_API_KEY" -H "Content-Type: application/json" \
   -d '{"prompt": "A cinematic tracking shot through a neon-lit night market, rain, 8k", "aspect_ratio": "16:9"}'
 # → {"data": {"id": "<prediction_id>"}}
@@ -58,9 +57,9 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 # → status: completed → outputs: ["<url>"]
 ```
 
-**[→ Get your Seedance 2.5 API key](https://wavespeed.ai/seedance-2-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)** · pay-as-you-go, live pricing on each model page.
+**[→ Get your Seedance 2.6 API key](https://wavespeed.ai/seedance-2-6-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)** · pay-as-you-go, live pricing on each model page.
 
-**Python wrapper:** [seedance-2.5-api](https://github.com/WaveSpeedAI/seedance-2.5-api) — one typed function per Seedance 2.5 endpoint, built on the official SDK.
+**Python wrappers:** [ByteDance Seedance 2.6](https://github.com/WaveSpeedAI/seedance-2.6-api) · [Previous version (2.5)](https://github.com/WaveSpeedAI/seedance-2.5-api)
 
 ---
 
@@ -68,7 +67,15 @@ curl -s "https://api.wavespeed.ai/api/v3/predictions/<prediction_id>/result" \
 
 All variants open in-browser with a copy-paste API snippet.
 
-### Seedance 2.5 — flagship &nbsp;[▶ API](https://wavespeed.ai/seedance-2-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
+### ByteDance Seedance 2.6
+
+[text-to-video](https://wavespeed.ai/models/bytedance/seedance-2.6/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [image-to-video](https://wavespeed.ai/models/bytedance/seedance-2.6/image-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [reference-to-video](https://wavespeed.ai/models/bytedance/seedance-2.6/reference-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [video-edit](https://wavespeed.ai/models/bytedance/seedance-2.6/video-edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [video-extend](https://wavespeed.ai/models/bytedance/seedance-2.6/video-extend?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [motion-control](https://wavespeed.ai/models/bytedance/seedance-2.6/motion-control?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [talking-avatar](https://wavespeed.ai/models/bytedance/seedance-2.6/talking-avatar?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
+
+### ByteDance Seedance 2.6 Flash
+
+[text-to-video](https://wavespeed.ai/models/bytedance/seedance-2.6-flash/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [image-to-video](https://wavespeed.ai/models/bytedance/seedance-2.6-flash/image-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [reference-to-video](https://wavespeed.ai/models/bytedance/seedance-2.6-flash/reference-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [video-edit](https://wavespeed.ai/models/bytedance/seedance-2.6-flash/video-edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [video-extend](https://wavespeed.ai/models/bytedance/seedance-2.6-flash/video-extend?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [motion-control](https://wavespeed.ai/models/bytedance/seedance-2.6-flash/motion-control?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [talking-avatar](https://wavespeed.ai/models/bytedance/seedance-2.6-flash/talking-avatar?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
+
+### Seedance 2.5 &nbsp;[▶ API](https://wavespeed.ai/seedance-2-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
 [text-to-video](https://wavespeed.ai/models/bytedance/seedance-2.5/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [image-to-video](https://wavespeed.ai/models/bytedance/seedance-2.5/image-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [reference-to-video](https://wavespeed.ai/models/bytedance/seedance-2.5/reference-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [video-edit](https://wavespeed.ai/models/bytedance/seedance-2.5/video-edit?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [video-extend](https://wavespeed.ai/models/bytedance/seedance-2.5/video-extend?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [motion-control](https://wavespeed.ai/models/bytedance/seedance-2.5/motion-control?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [talking-avatar](https://wavespeed.ai/models/bytedance/seedance-2.5/talking-avatar?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
 
 ### Seedance 2.5 Flash &nbsp;[▶ API](https://wavespeed.ai/seedance-2-5-flash?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
@@ -80,7 +87,7 @@ All variants open in-browser with a copy-paste API snippet.
 ### Seedance 1.5 Pro / 1 &nbsp;[▶ API](https://wavespeed.ai/seedance-1-5-pro-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
 [1.5-pro t2v](https://wavespeed.ai/models/bytedance/seedance-v1.5-pro/text-to-video?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api) · [1-pro 1080p](https://wavespeed.ai/models/bytedance/seedance-v1-pro-t2v-1080p?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
 
-> Full catalog: **[wavespeed.ai/seedance-2-5-api](https://wavespeed.ai/seedance-2-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)**
+> [ByteDance Seedance 2.6 pricing and playground](https://wavespeed.ai/seedance-2-6-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api)
 
 ---
 
@@ -338,6 +345,9 @@ Part of the WaveSpeedAI **Awesome Model** series — one guide per frontier mode
 - 🖼️ [awesome-seedream-api](https://github.com/WaveSpeedAI/awesome-seedream-api) — ByteDance Seedream image
 - 🎨 [awesome-gpt-image-api](https://github.com/WaveSpeedAI/awesome-gpt-image-api) — OpenAI GPT Image
 - 🍌 [awesome-nano-banana-api](https://github.com/WaveSpeedAI/awesome-nano-banana-api) — Google Nano Banana image
+- [awesome-happywan-api](https://github.com/WaveSpeedAI/awesome-happywan-api) — Alibaba HappyWan and Prime video
+- [awesome-muse-image-api](https://github.com/WaveSpeedAI/awesome-muse-image-api) — Meta Muse Image 2 generation and editing
+- [awesome-magi-api](https://github.com/WaveSpeedAI/awesome-magi-api) — Sand AI MAGI-2 video
 
 ---
 
@@ -351,4 +361,4 @@ PRs welcome:
 [CC0-1.0](LICENSE) — text & prompts are free to use. Model outputs follow the model provider's and [WaveSpeed](https://wavespeed.ai)'s terms.
 
 ---
-<p align="center"><sub>Maintained by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api">WaveSpeedAI</a> — the fastest way to run frontier image & video models via one API. <a href="https://wavespeed.ai/seedance-2-5-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><b>Run Seedance →</b></a></sub></p>
+<p align="center"><sub>Maintained by <a href="https://wavespeed.ai?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api">WaveSpeedAI</a> — the fastest way to run frontier image & video models via one API. <a href="https://wavespeed.ai/seedance-2-6-api?utm_source=github&utm_medium=readme&utm_campaign=awesome-seedance-api"><b>Run Seedance →</b></a></sub></p>
